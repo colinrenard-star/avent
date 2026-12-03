@@ -285,3 +285,19 @@ button {
 }
 
 [hidden] { display: none !important; }
+
+/* Mini-jeux */
+.cadenas { display: flex; gap: 0.6rem; justify-content: center; margin: 1rem 0; }
+.roue { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.roue span { width: 3.2rem; padding: 0.3rem 0; text-align: center; font-family: var(--titre); font-size: 2rem; background: #fffdf6; border: 2px solid var(--encre); border-radius: 4px; }
+.roue button, .ordre button { min-width: 3rem; min-height: 2.6rem; color: var(--encre); background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.ordre { margin: 1rem 0; padding: 0; list-style: none; }
+.ordre li { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem 0.6rem; background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.ordre li span { flex: 1; }
+.taquin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 18rem; margin: 1rem auto; }
+.tuile { aspect-ratio: 1; font-family: var(--titre); font-size: 2.2rem; color: var(--encre); background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.tuile.vide { background: transparent; border-style: dashed; }
+.photo { margin: 1rem 0; }
+.photo .cadre { padding: 2.2rem 1rem; text-align: center; background: #f6eed7; border: 3px double var(--encre); }
+.photo img { display: block; max-width: 100%; border: 3px double var(--encre); }
+.photo figcaption { margin-top: 0.4rem; font-size: 1rem; font-style: italic; }

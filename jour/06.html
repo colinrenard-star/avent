@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 6 : Le carnet du docteur – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°6</div>
+    <article class="feuille">
+      <h1>Le carnet du docteur</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Le docteur Prosper Lamarmotte, historien amateur invité pour les fêtes, a laissé son carnet dans sa chambre. Un cadenas à quatre chiffres le ferme, et le docteur, très méthodique, a écrit sur la couverture comment retrouver le code :</p>
+        <div class="enigme">
+          <p>Les quatre chiffres sont tous différents.<br>
+          Leur somme fait 19.<br>
+          Le premier est le double du dernier.<br>
+          Le deuxième est impair et plus grand que 5.<br>
+          Le troisième est zéro.</p>
+        </div>
+        <p>Réglez les roues avec les flèches, puis testez le code.</p>
+        <div class="cadenas" data-jeu="cadenas" data-chiffres="4" role="group" aria-label="Cadenas à quatre chiffres"></div>
+        <p style="text-align:center"><button id="btn-cadenas" class="bouton" type="button">Tester le code</button></p>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Cadenas ouvert</div>
+        <p>Le cadenas cède avec un clic. À la dernière page du carnet, d'une écriture soignée : « Minuit. Salon. L'Étoile. »</p>
+        <p>Derrière vous, quelqu'un tousse. Le docteur Lamarmotte se tient dans l'embrasure de la porte, très rouge.</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Le carnet du docteur Lamarmotte mentionne « minuit », le salon et l'Étoile : lui aussi avait des projets pour elle.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 6,
+      reponses: ["ODcwNA=="],
+      indices: [
+        "Le troisième chiffre est 0. Le deuxième est 7 ou 9.",
+        "Si le deuxième est 9, il est impossible d'obtenir une somme de 19 : essayez donc 7, puis cherchez le dernier chiffre."
+],
+      carnet: "Le carnet du docteur Lamarmotte mentionne « minuit », le salon et l'Étoile : lui aussi avait des projets pour elle."
+    });
+  </script>
+</body>
+</html>

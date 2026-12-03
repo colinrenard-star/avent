@@ -166,6 +166,85 @@
       });
     }
 
+    // Jeu : cadenas à chiffres
+    var cad = document.querySelector('[data-jeu="cadenas"]');
+    if (cad) {
+      var nbRoues = parseInt(cad.getAttribute("data-chiffres"), 10) || 4;
+      var vals = [];
+      var roue = function (k) {
+        vals[k] = 0;
+        var bloc = document.createElement("div");
+        bloc.className = "roue";
+        var haut = document.createElement("button");
+        var aff = document.createElement("span");
+        var bas = document.createElement("button");
+        haut.type = bas.type = "button";
+        haut.textContent = "\u25B2"; bas.textContent = "\u25BC"; aff.textContent = "0";
+        haut.setAttribute("aria-label", "Augmenter le chiffre " + (k + 1));
+        bas.setAttribute("aria-label", "Diminuer le chiffre " + (k + 1));
+        haut.onclick = function () { vals[k] = (vals[k] + 1) % 10; aff.textContent = vals[k]; };
+        bas.onclick = function () { vals[k] = (vals[k] + 9) % 10; aff.textContent = vals[k]; };
+        bloc.appendChild(haut); bloc.appendChild(aff); bloc.appendChild(bas);
+        cad.appendChild(bloc);
+      };
+      for (var k = 0; k < nbRoues; k++) roue(k);
+      el("btn-cadenas").addEventListener("click", function () { verifier(vals.join("")); });
+    }
+
+    // Jeu : remettre des cartes dans l'ordre
+    var ord = document.querySelector('[data-jeu="ordre"]');
+    if (ord) {
+      Array.prototype.forEach.call(ord.children, function (li) {
+        var monter = document.createElement("button");
+        var descendre = document.createElement("button");
+        monter.type = descendre.type = "button";
+        monter.textContent = "\u2191"; descendre.textContent = "\u2193";
+        monter.setAttribute("aria-label", "Monter"); descendre.setAttribute("aria-label", "Descendre");
+        monter.onclick = function () { var p = li.previousElementSibling; if (p) ord.insertBefore(li, p); };
+        descendre.onclick = function () { var n = li.nextElementSibling; if (n) ord.insertBefore(n, li); };
+        li.appendChild(monter); li.appendChild(descendre);
+      });
+      el("btn-ordre").addEventListener("click", function () {
+        verifier(Array.prototype.map.call(ord.children, function (li) { return li.getAttribute("data-id"); }).join(""));
+      });
+    }
+
+    // Jeu : taquin 3 x 3 (la case vide finit en bas à droite)
+    var taq = document.querySelector('[data-jeu="taquin"]');
+    if (taq) {
+      var T = [1, 2, 3, 4, 5, 6, 7, 8, 0], vide = 8, coups = 0;
+      var voisins = function (i) {
+        var r = Math.floor(i / 3), c = i % 3, v = [];
+        if (r > 0) v.push(i - 3); if (r < 2) v.push(i + 3); if (c > 0) v.push(i - 1); if (c < 2) v.push(i + 1);
+        return v;
+      };
+      var avant = -1;
+      for (var m = 0; m < 90 || T.join("") === "123456780"; m++) {
+        var choix = voisins(vide).filter(function (x) { return x !== avant; });
+        var cible = choix[Math.floor(Math.random() * choix.length)];
+        T[vide] = T[cible]; T[cible] = 0; avant = vide; vide = cible;
+      }
+      var dessiner = function () {
+        taq.innerHTML = "";
+        T.forEach(function (v, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "tuile" + (v ? "" : " vide");
+          b.textContent = v || "";
+          if (!v) { b.disabled = true; b.setAttribute("aria-label", "Case vide"); }
+          else b.onclick = function () {
+            if (voisins(vide).indexOf(i) === -1) return;
+            T[vide] = v; T[i] = 0; vide = i; coups += 1;
+            dessiner();
+            var c = el("coups"); if (c) c.textContent = coups;
+            if (T.join("") === "123456780") verifier("resolu");
+          };
+          taq.appendChild(b);
+        });
+      };
+      dessiner();
+    }
+
     // Case déjà résolue sur cet appareil
     if (lire().resolus[jour]) reussir(false);
   }
