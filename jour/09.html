@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 9 : Dans le jardin – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°9</div>
+    <article class="feuille">
+      <h1>Dans le jardin</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Dehors, la neige a tout recouvert. Vous fouillez le jardin avec Totoro et rapportez six objets, chacun en double. Retrouvez les paires en retournant les cartes deux par deux.</p>
+        <div class="memoire" data-jeu="memoire" data-cartes="⭐,🗝️,🔍,🍪,🕯️,🧣" role="group" aria-label="Jeu de paires"></div>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Paires trouvées</div>
+        <p>Tous les objets sont classés. Et surtout, une chose frappe Totoro : la neige est parfaitement lisse devant la porte, le perron et le jardin.</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Aucune trace de pas dans la neige, ni sur le perron ni dans le jardin : le voleur n'a pas quitté le manoir.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 9,
+      reponses: ["cmVzb2x1"],
+      indices: [
+        "Retournez deux cartes à la fois : si elles sont identiques, elles restent visibles.",
+        "Mémorisez la position des cartes retournées par erreur, elles vous serviront au tour suivant."
+],
+      carnet: "Aucune trace de pas dans la neige, ni sur le perron ni dans le jardin : le voleur n'a pas quitté le manoir."
+    });
+  </script>
+</body>
+</html>

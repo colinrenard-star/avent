@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 24 : Le dénouement – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°24</div>
+    <article class="feuille">
+      <h1>Le dénouement</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Tout le monde est réuni au salon. Totoro, Kikisan et Panono vous regardent. Au fond d'un panier, une boule de poils dort, sans se douter de rien.</p>
+        <p>Récapitulez l'enquête avec votre carnet : l'heure du vol, les poils sur le tapis, la clochette, la broche, la distance, les alibis, l'éclat doré.</p>
+        <p><strong>Qui a volé l'Étoile d'or ?</strong></p>
+        <div class="rangee" role="group" aria-label="Choix">
+          <button type="button" class="piece" data-choix="Totoro">Totoro</button>
+          <button type="button" class="piece" data-choix="Panono">Panono</button>
+          <button type="button" class="piece" data-choix="Kikisan">Kikisan</button>
+          <button type="button" class="piece" data-choix="Minette">Minette</button>
+        </div>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Affaire classée</div>
+        <p>Tous les regards se tournent vers le panier. Minette, dont les poils couvraient le tapis du salon, a fait tomber l'Étoile de la vitrine mal fermée, l'a traînée jusqu'à son panier, et s'est endormie dessus.</p>
+        <figure class="photo">
+          <img src="../assets/minette.jpg" alt="Minette, le chat-vache du manoir, allongée sur un coussin gris, le regard tranquille" width="600" height="800">
+          <figcaption>Pièce à conviction finale : Minette, la coupable, et son air innocent.</figcaption>
+        </figure>
+        <p>Totoro lui pardonne tout de suite, et la nomme gardienne officielle de l'Étoile, qui trônera sur le sapin cette nuit.</p>
+        <p>Bravo, détective, l'affaire est résolue !</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>L'Étoile d'or a été volée par Minette, qui dormait dessus dans son panier.</p>
+        </div>
+        <p>Joyeux Noël !</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 24,
+      reponses: ["bWluZXR0ZQ=="],
+      indices: [
+        "Trois suspects ont un alibi complet.",
+        "Relisez le dernier indice de votre carnet."
+],
+      carnet: "L'Étoile d'or a été volée par Minette, qui dormait dessus dans son panier."
+    });
+  </script>
+</body>
+</html>

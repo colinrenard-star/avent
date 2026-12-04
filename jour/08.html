@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 8 : Le quiz de Kikisan – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°8</div>
+    <article class="feuille">
+      <h1>Le quiz de Kikisan</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Pour détendre l'atmosphère, Kikisan, grand fan des films des années 80, vous pose une question :</p>
+        <p>« Quel film de 1985 voit un adolescent voyager dans le temps à bord d'une DeLorean ? »</p>
+        <div class="rangee" role="group" aria-label="Choix">
+          <button type="button" class="piece" data-choix="Retour vers le futur">Retour vers le futur</button>
+          <button type="button" class="piece" data-choix="E.T. l'extra-terrestre">E.T. l'extra-terrestre</button>
+          <button type="button" class="piece" data-choix="Les Goonies">Les Goonies</button>
+          <button type="button" class="piece" data-choix="Top Gun">Top Gun</button>
+        </div>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Bonne réponse</div>
+        <p>Kikisan applaudit de ses pattes. « Bravo ! En échange, je vous confie un secret. Après ma ronde, je suis descendu à la cave avec un gros carton. Mais je ne vous dirai pas ce qu'il y avait dedans. »</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Après sa ronde, Kikisan est descendu à la cave avec un gros carton mystérieux.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 8,
+      reponses: ["cmV0b3VyIHZlcnMgZnV0dXI="],
+      indices: [
+        "Une DeLorean, un docteur un peu fou et un skateboard : on remonte le temps.",
+        "Le titre commence par « Retour »."
+],
+      carnet: "Après sa ronde, Kikisan est descendu à la cave avec un gros carton mystérieux."
+    });
+  </script>
+</body>
+</html>

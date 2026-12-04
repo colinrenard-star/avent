@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 15 : Le rapport de Minette – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°15</div>
+    <article class="feuille">
+      <h1>Le rapport de Minette</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Kikisan vous tend le rapport d'activité de Minette pour la journée du 1er décembre :</p>
+        <p class="enigme">Sieste n°1 : 4 h 40<br>Sieste n°2 : 5 h 20<br>Sieste n°3 : 3 h 30<br>Sieste n°4 : 2 h 30</p>
+        <p>Combien d'heures de sieste Minette a-t-elle faites au total dans la journée ? (en heures)</p>
+        <form id="form-reponse" autocomplete="off">
+          <label for="reponse">Votre réponse</label>
+          <input id="reponse" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <button class="bouton" type="submit">Valider la réponse</button>
+        </form>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Total calculé</div>
+        <p>16 heures de sieste ! Un record. Reste à savoir ce qu'elle fait des 8 autres heures, surtout la nuit.</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Le rapport d'activité de Minette ne couvre que la journée : personne ne sait ce qu'elle fait la nuit.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 15,
+      reponses: ["MTY=", "MTZo", "MTYgaA==", "MTYgaGV1cmVz"],
+      indices: [
+        "Additionnez d'abord 4 h 40 et 5 h 20 : cela fait 10 h pile.",
+        "Ajoutez ensuite 3 h 30 puis 2 h 30 : cela fait 6 h de plus."
+],
+      carnet: "Le rapport d'activité de Minette ne couvre que la journée : personne ne sait ce qu'elle fait la nuit."
+    });
+  </script>
+</body>
+</html>

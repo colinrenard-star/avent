@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 17 : Le coffre de Totoro – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°17</div>
+    <article class="feuille">
+      <h1>Le coffre de Totoro</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Totoro garde son journal dans un coffre à trois chiffres. Il a noté un indice sur le couvercle :</p>
+        <p class="enigme">Les trois chiffres sont impairs et rangés du plus grand au plus petit.<br>Leur somme fait 15.<br>Le premier est un multiple de 3.</p>
+        <div class="cadenas" data-jeu="cadenas" data-chiffres="3" role="group" aria-label="Cadenas"></div>
+        <p style="text-align:center"><button id="btn-cadenas" class="bouton" type="button">Tester le code</button></p>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Coffre ouvert</div>
+        <p>Le coffre s'ouvre sur le journal de Totoro. À la page du 20 novembre, de sa grosse écriture : « J'ai retrouvé ma broche brillante dans le panier de Minette. Encore. »</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Le journal de Totoro raconte qu'il a déjà retrouvé une broche brillante dans le panier de Minette.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 17,
+      reponses: ["OTUx"],
+      indices: [
+        "Les chiffres impairs sont 1, 3, 5, 7 et 9. Cherchez trois chiffres de somme 15.",
+        "Le premier est 9 ou 3, et il doit être le plus grand des trois."
+],
+      carnet: "Le journal de Totoro raconte qu'il a déjà retrouvé une broche brillante dans le panier de Minette."
+    });
+  </script>
+</body>
+</html>

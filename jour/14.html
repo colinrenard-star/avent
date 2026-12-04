@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jour 14 : Les ronflements de Totoro – Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Dossier n°14</div>
+    <article class="feuille">
+      <h1>Les ronflements de Totoro</h1>
+
+      <section id="verrou" class="verrou" hidden>
+        <p>Ce dossier ne s'ouvre que le <strong id="verrou-date"></strong>.</p>
+        <p>Revenez ce jour-là en scannant à nouveau ce QR code.</p>
+      </section>
+
+      <div id="jeu">
+        <p>Kikisan a enregistré les ronflements de Totoro, minute après minute. Il note combien il y en a eu à chaque quart d'heure :</p>
+        <p class="enigme lettres">2 – 3 – 5 – 8 – 13 – ?</p>
+        <p>Quel est le nombre suivant dans la suite ?</p>
+        <form id="form-reponse" autocomplete="off">
+          <label for="reponse">Votre réponse</label>
+          <input id="reponse" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <button class="bouton" type="submit">Valider la réponse</button>
+        </form>
+        <p id="retour" role="status" aria-live="polite"></p>
+
+        <button id="btn-indice" class="bouton-discret" type="button">Un coup de pouce</button>
+        <ul id="indices" class="indices"></ul>
+      </div>
+
+      <section id="succes" hidden>
+        <div class="tampon">Suite trouvée</div>
+        <p>21 ! La suite est régulière : Totoro ronflait sans interruption toute la nuit. Kikisan l'a entendu depuis la cave.</p>
+        <div class="piece-dossier">
+          <p><strong>Indice noté dans votre carnet</strong></p>
+          <p>Totoro dormait à poings fermés toute la nuit : ses ronflements ont été entendus sans interruption.</p>
+        </div>
+        <p>Rendez-vous demain pour la suite de l'enquête.</p>
+      </section>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez cette énigme pour y noter un indice.</p>
+    </details>
+
+    <p class="pied"><a href="../">Page d'accueil</a></p>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    Avent.init({
+      jour: 14,
+      reponses: ["MjE="],
+      indices: [
+        "Chaque nombre est la somme des deux précédents : 2 + 3 = 5, 3 + 5 = 8.",
+        "8 plus 13 : voilà le nombre suivant."
+],
+      carnet: "Totoro dormait à poings fermés toute la nuit : ses ronflements ont été entendus sans interruption."
+    });
+  </script>
+</body>
+</html>
