@@ -1,0 +1,317 @@
+:root {
+  --nuit: #14213a;
+  --nuit-claire: #22365a;
+  --papier: #e9dcbc;
+  --papier-fonce: #d8c799;
+  --encre: #2a2118;
+  --sceau: #a3262a;
+  --sapin: #2c6a52;
+  --or: #e0ae2e;
+  --neige: #f3f6fb;
+  --titre: "Special Elite", "Courier New", Courier, monospace;
+  --texte: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--texte);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--encre);
+  background: linear-gradient(180deg, var(--nuit) 0%, var(--nuit-claire) 100%) fixed;
+}
+
+/* Neige : un seul décor animé, désactivé si la personne le demande */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 120px 90px, #fff, transparent),
+    radial-gradient(3px 3px at 200px 160px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 260px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 70px 230px, #fff, transparent);
+  background-size: 300px 300px;
+  opacity: 0.5;
+  animation: neige 45s linear infinite;
+}
+
+@keyframes neige {
+  to { background-position: 0 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+.dossier {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.onglet {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.35rem 1.1rem 0.25rem;
+  background: var(--papier);
+  border-radius: 8px 8px 0 0;
+  font-family: var(--titre);
+  font-size: 1rem;
+  color: var(--encre);
+}
+
+.feuille {
+  background: var(--papier);
+  border-radius: 4px;
+  padding: 1.5rem 1.4rem 1.8rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--titre);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 1.6rem 0 0.4rem;
+  font-family: var(--titre);
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+p { margin: 0 0 1rem; }
+
+.lettre {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  background: var(--papier-fonce);
+  border-left: 4px solid var(--sceau);
+  font-style: italic;
+}
+
+.lettre p:last-child { margin-bottom: 0; }
+
+.enigme {
+  margin: 0 0 1.2rem;
+  padding: 1rem;
+  background: #f6eed7;
+  border: 2px dashed var(--encre);
+  font-size: 1.2rem;
+}
+
+.lettres {
+  font-family: var(--titre);
+  font-size: 2rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Formulaire */
+label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  color: var(--encre);
+  background: #fffdf6;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.75rem 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--sapin);
+  border: 0;
+  border-radius: 4px;
+}
+
+.bouton:hover { background: #245844; }
+
+.bouton-discret {
+  margin-top: 1.2rem;
+  padding: 0.6rem 1rem;
+  color: var(--encre);
+  background: transparent;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+}
+
+.bouton-discret:disabled { opacity: 0.5; cursor: default; }
+
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+
+#retour {
+  min-height: 1.6rem;
+  margin: 0.8rem 0 0;
+  font-weight: 600;
+  color: var(--sceau);
+}
+
+.indices {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.indices li { margin-bottom: 0.4rem; }
+
+/* Plan du manoir (jour 2) */
+.plan { margin: 1rem 0; }
+
+.niveau {
+  margin: 0.8rem 0 0.3rem;
+  font-family: var(--titre);
+}
+
+.rangee {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.piece {
+  min-height: 3.4rem;
+  padding: 0.5rem;
+  color: var(--encre);
+  background: #f6eed7;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+}
+
+.piece:hover { background: #fffdf6; }
+
+.piece.faux {
+  color: #7a6d5a;
+  text-decoration: line-through;
+  background: var(--papier-fonce);
+  border-style: dashed;
+  cursor: default;
+}
+
+/* Réussite */
+.tampon {
+  display: inline-block;
+  margin: 0.4rem 0 1rem;
+  padding: 0.2rem 0.8rem;
+  font-family: var(--titre);
+  font-size: 1.5rem;
+  color: var(--sceau);
+  border: 3px solid var(--sceau);
+  border-radius: 4px;
+  transform: rotate(-5deg);
+  mix-blend-mode: multiply;
+  animation: tamponner 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.deja .tampon { animation: none; }
+
+@keyframes tamponner {
+  from { transform: rotate(-5deg) scale(1.9); opacity: 0; }
+  to { transform: rotate(-5deg) scale(1); opacity: 0.92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tampon { animation: none; }
+}
+
+.piece-dossier {
+  margin: 1.2rem 0 0;
+  padding: 0.8rem 1rem;
+  background: #f6eed7;
+  border: 2px solid var(--or);
+  border-radius: 4px;
+}
+
+.piece-dossier strong { font-family: var(--titre); font-weight: 400; }
+
+/* Carnet */
+.carnet {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.1rem;
+  color: var(--neige);
+  background: rgba(10, 18, 34, 0.55);
+  border: 1px solid rgba(243, 246, 251, 0.35);
+  border-radius: 4px;
+}
+
+.carnet summary {
+  cursor: pointer;
+  font-family: var(--titre);
+  font-size: 1.15rem;
+}
+
+.carnet ol { margin: 0.8rem 0 0; padding-left: 1.3rem; }
+.carnet li { margin-bottom: 0.5rem; }
+.carnet p { margin: 0.8rem 0 0; }
+
+.pied {
+  margin-top: 1.4rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.pied a { color: var(--neige); }
+
+.verrou {
+  padding: 1rem;
+  text-align: center;
+  background: #f6eed7;
+  border: 2px dashed var(--sceau);
+}
+
+[hidden] { display: none !important; }
+
+/* Mini-jeux */
+.cadenas { display: flex; gap: 0.6rem; justify-content: center; margin: 1rem 0; }
+.roue { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.roue span { width: 3.2rem; padding: 0.3rem 0; text-align: center; font-family: var(--titre); font-size: 2rem; background: #fffdf6; border: 2px solid var(--encre); border-radius: 4px; }
+.roue button, .ordre button { min-width: 3rem; min-height: 2.6rem; color: var(--encre); background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.ordre { margin: 1rem 0; padding: 0; list-style: none; }
+.ordre li { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem 0.6rem; background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.ordre li span { flex: 1; }
+.taquin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 18rem; margin: 1rem auto; }
+.tuile { aspect-ratio: 1; font-family: var(--titre); font-size: 2.2rem; color: var(--encre); background: #f6eed7; border: 2px solid var(--encre); border-radius: 4px; }
+.tuile.vide { background: transparent; border-style: dashed; }
+.photo { margin: 1rem 0; }
+.photo .cadre { padding: 2.2rem 1rem; text-align: center; background: #f6eed7; border: 3px double var(--encre); }
+.photo img { display: block; max-width: 100%; border: 3px double var(--encre); }
+.photo figcaption { margin-top: 0.4rem; font-size: 1rem; font-style: italic; }
+
+.portrait { width: 11rem; margin: 0.4rem auto 1.2rem; }
+.portrait img { display: block; width: 100%; height: auto; background: #f6eed7; border: 3px double var(--encre); }
+.portrait figcaption { margin-top: 0.3rem; text-align: center; font-size: 1rem; font-style: italic; }
+.galerie { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1rem 0 0.4rem; }
+.galerie figure { width: 8.6rem; margin: 0; text-align: center; font-size: 1rem; line-height: 1.35; }
+.galerie img { display: block; width: 100%; height: auto; margin-bottom: 0.3rem; background: #f6eed7; border: 3px double var(--encre); }
+.memoire { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; max-width: 22rem; margin: 1rem auto; }
+.carte { aspect-ratio: 1; font-size: 1.9rem; color: var(--encre); background: var(--papier-fonce); border: 2px solid var(--encre); border-radius: 4px; }
+.carte.ouverte { background: #fffdf6; }
+.carte.trouvee { background: #cfe3d6; border-color: var(--sapin); cursor: default; }
+.lumieres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; max-width: 15rem; margin: 1rem auto; }
+.lampe { aspect-ratio: 1; font-size: 2rem; color: var(--encre); background: #3a3f4a; border: 2px solid var(--encre); border-radius: 4px; }
+.lampe.allumee { background: var(--or); }
