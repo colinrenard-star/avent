@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le mystère du Manoir de Bellecouette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="dossier">
+    <div class="onglet">Affaire classée secrète</div>
+    <article class="feuille">
+      <h1>Le mystère du Manoir de Bellecouette</h1>
+
+      <div class="lettre">
+        <p>Dans la nuit du 1er décembre, l'Étoile d'or du manoir a disparu de sa vitrine. Elle devait couronner le sapin le soir du 24.</p>
+        <p>Les portes étaient fermées, la neige tombait, et personne n'est sorti. Le voleur est encore sous ce toit.</p>
+      </div>
+
+      <h2>Les suspects</h2>
+      <div class="galerie">
+        <figure><img src="assets/suspects/totoro.jpg" alt="Totoro" width="138" height="138"><figcaption>Totoro, maître du manoir</figcaption></figure>
+        <figure><img src="assets/suspects/panono.png" alt="Panono, un petit cerf orange" width="138" height="138"><figcaption>Panono, invité gourmand</figcaption></figure>
+        <figure><img src="assets/suspects/kikisan.jpg" alt="Kikisan, un ourson en peluche" width="138" height="138"><figcaption>Kikisan, gardien de nuit</figcaption></figure>
+      </div>
+
+      <h2>Comment mener l'enquête</h2>
+      <p>Chaque jour, scannez le QR code de la case du jour pour ouvrir un nouveau dossier. Résolvez l'énigme pour obtenir un indice, qui sera noté dans votre carnet.</p>
+      <p>Un coup de pouce est toujours disponible si vous bloquez.</p>
+      <p>Réponse finale le 24 décembre : qui a volé l'Étoile ?</p>
+    </article>
+
+    <details class="carnet">
+      <summary id="carnet-titre">Carnet d'enquête</summary>
+      <ol id="carnet-liste"></ol>
+      <p id="carnet-vide">Votre carnet est vide. Résolvez la première énigme pour y noter un indice.</p>
+    </details>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>Avent.initAccueil();</script>
+</body>
+</html>
